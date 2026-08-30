@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidential — Aisha</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--maroon:#5b1830;--deep:#2a0d19;--cream:#fbf5ed;--blush:#ead0d2;--gold:#b78a5a;--ink:#321923}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#f2dfe0 0,transparent 28%),radial-gradient(circle at 90% 90%,#e8d5c9 0,transparent 30%),var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+.screen{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative}.card{width:min(430px,100%);padding:36px 25px;border:1px solid rgba(183,138,90,.45);border-radius:28px;background:rgba(255,251,245,.82);box-shadow:0 24px 80px rgba(62,25,36,.16);backdrop-filter:blur(12px);text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:600}.title{font:600 48px/1.0 "Cormorant Garamond",serif;color:var(--maroon);margin:14px 0}.subtitle{font-size:14px;line-height:1.7;opacity:.8}
+input{width:100%;padding:15px 16px;margin:20px 0 10px;border-radius:14px;border:1px solid #d9bfc1;background:#fffaf6;outline:none;text-align:center;font-size:16px;color:var(--ink)}input:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(91,24,48,.08)}
+button{border:0;border-radius:999px;padding:13px 22px;background:var(--maroon);color:white;font-weight:600;cursor:pointer;transition:.25s;box-shadow:0 8px 22px rgba(91,24,48,.2)}button:hover{transform:translateY(-2px)}.hint{font-size:11px;color:#8d6570;min-height:18px;margin-top:6px}
+.hidden{display:none!important}.reveal{animation:reveal .9s ease both}@keyframes reveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.petals span{position:fixed;top:-30px;font-size:20px;animation:fall linear infinite;opacity:.55;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+.rose{font-size:52px;animation:bloom 1.4s ease both}@keyframes bloom{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.quote{font:600 30px/1.15 "Cormorant Garamond",serif;color:var(--maroon);margin:18px 0}.small{font-size:12px;opacity:.65}
+#content{min-height:100vh}.next{margin-top:24px}.section{padding:70px 20px;min-height:100vh;display:grid;place-items:center}.door-grid{display:grid;gap:12px;margin-top:22px}.door{padding:18px;border:1px solid #d9bfc1;border-radius:18px;background:#fffaf6;cursor:pointer;text-align:left}.door b{color:var(--maroon)}.door p{font-size:12px;margin:5px 0 0;opacity:.7}
+.modal{position:fixed;inset:0;background:rgba(42,13,25,.58);display:grid;place-items:center;padding:20px;z-index:10}.modal .card{background:var(--cream)}
+</style>
+</head>
+<body>
+<div class="petals">
+<span style="left:8%;animation-duration:11s">🌹</span><span style="left:24%;animation-duration:14s;animation-delay:2s">✦</span>
+<span style="left:51%;animation-duration:12s;animation-delay:4s">🌸</span><span style="left:77%;animation-duration:15s;animation-delay:1s">✦</span>
+<span style="left:91%;animation-duration:10s;animation-delay:3s">🌹</span>
+</div>
+
+<section id="lock" class="screen">
+  <div class="card reveal">
+    <div class="eyebrow">CONFIDENTIAL • PRIVATE ACCESS</div>
+    <div class="title">ACCESS GRANTED?</div>
+    <div class="rose">🌹</div>
+    <p class="subtitle">This little world isn't for everyone.<br>Only one birthday girl gets the password.</p>
+    <input id="pw" type="password" placeholder="Enter your secret password" autocomplete="off">
+    <button onclick="unlock()">UNLOCK ✦</button>
+    <div id="hint" class="hint"></div>
+    <p class="small">Hint: the password is from your bestie 😉</p>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+<section class="section">
+  <div class="card reveal">
+    <div class="eyebrow">ACCESS APPROVED ✓</div>
+    <div class="title">For Aisha</div>
+    <div class="quote">“Some people become family without ever being called family.”</div>
+    <p class="subtitle">My senior, my secret keeper, my support system… and, unfortunately, my stupid. 😂</p>
+    <button class="next" onclick="go('doors')">ENTER HER WORLD →</button>
+  </div>
+</section>
+
+<section id="doors" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">CHAPTER ONE</div><div class="title">Choose a door</div>
+  <p class="subtitle">You can open all three. Obviously. 👀</p>
+  <div class="door-grid">
+   <div class="door" onclick="showModal('The Sister Side 🤍','You may be my senior, but somehow you became the big sister I can actually tell everything to. Thank you for always helping, understanding and looking out for me.')"><b>🤍 THE SISTER SIDE</b><p>For the person who always has my back.</p></div>
+   <div class="door" onclick="showModal('The Chaos Side 😂','Important question: tumhara daant thik hai? 😭 Yes, this joke had to make it onto the website. Some jokes simply deserve a permanent place.')"><b>😂 THE CHAOS SIDE</b><p>Enter at your own risk.</p></div>
+   <div class="door" onclick="showModal('The Secret Side 🔐','Classified information: your secrets are safe with me. Just like you have been my secret keeper, I will always respect the things you trust me with.')"><b>🔐 THE SECRET SIDE</b><p>Highly confidential.</p></div>
+  </div>
+  <button class="next" onclick="go('letters')">CONTINUE ✦</button>
+ </div>
+</section>
+
+<section id="letters" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">CHAPTER TWO</div><div class="title">Little things I never say</div>
+  <p class="subtitle">Tap an envelope. Some are sweet. One is probably going to expose me. 😂</p>
+  <div class="door-grid">
+   <div class="door" onclick="showModal('💌','You have helped me more times than you probably realize.')"><b>✉ OPEN ME</b></div>
+   <div class="door" onclick="showModal('💌','You make being the younger one feel safe, not small.')"><b>✉ THIS ONE IS IMPORTANT</b></div>
+   <div class="door" onclick="showModal('💌','Thank you for understanding things I sometimes cannot explain.')"><b>✉ DON’T GET EMOTIONAL</b></div>
+   <div class="door" onclick="showModal('💌','Okay stupid, you are actually very special to me. Happy now? 😂')"><b>✉ FINE, ONE MORE</b></div>
+  </div>
+  <button class="next" onclick="go('scan')">NEXT →</button>
+ </div>
+</section>
+
+<section id="scan" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">AISHA.EXE</div><div class="title">Running birthday scan...</div>
+  <p class="subtitle" id="scanText">Detecting personality...</p>
+  <button onclick="runScan()">RUN SCAN ✦</button>
+  <div id="result" class="quote"></div>
+  <button class="next hidden" id="roseBtn" onclick="go('rose')">CONTINUE →</button>
+ </div>
+</section>
+
+<section id="rose" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">THE ROSE GARDEN</div><div class="title">A little place for you</div>
+  <div class="rose" onclick="roseMessage()">🌹</div>
+  <p class="subtitle">Tap the rose.</p>
+  <div id="roseMsg" class="quote"></div>
+  <button class="next" onclick="go('music')">NEXT →</button>
+ </div>
+</section>
+
+<section id="music" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">ONE LAST LITTLE THING</div><div class="title">Press play 🎧</div>
+  <p class="subtitle">A song for the moment. Use your own legitimate music link/embed here if you want the real track.</p>
+  <button onclick="window.open('https://www.youtube.com/results?search_query=Tere+Bina','_blank')">🎧 FIND “TERE BINA”</button>
+  <button class="next" onclick="go('real')">I'M READY →</button>
+ </div>
+</section>
+
+<section id="real" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">MISSION COMPLETE</div><div class="title">Okay, stupid.</div>
+  <p class="quote">The digital surprise is done.<br>The real one is waiting. 🎁</p>
+  <p class="subtitle">Go check your gifts. And yes… there is more waiting for you.</p>
+  <button class="next" onclick="go('final')">I FOUND THEM →</button>
+ </div>
+</section>
+
+<section id="final" class="section">
+ <div class="card reveal">
+  <div class="eyebrow">FOR AISHA 🌹</div><div class="title">Happy Birthday</div>
+  <p class="subtitle">I hope this year gives you beautiful memories, people who appreciate you, and all the happiness you deserve.</p>
+  <p class="subtitle">Thank you for being my senior, my sister-like person, my secret keeper and one of the people I know I can count on.</p>
+  <div class="quote">Stay stupid. Stay amazing. 🤍</div>
+  <p class="small">Made especially for you — Aamna</p>
+ </div>
+</section>
+</main>
+
+<div id="modal" class="modal hidden" onclick="closeModal()">
+ <div class="card" onclick="event.stopPropagation()"><div id="mtitle" class="title"></div><p id="mbody" class="subtitle"></p><button onclick="closeModal()">CLOSE ✦</button></div>
+</div>
+
+<script>
+/* CHANGE THIS to any password you want before publishing. */
+const PASSWORD = "AISHA";
+function unlock(){
+ const v=document.getElementById('pw').value.trim();
+ if(v.toUpperCase()===PASSWORD.toUpperCase()){
+   document.getElementById('lock').classList.add('hidden');
+   document.getElementById('content').classList.remove('hidden');
+   document.body.style.background="radial-gradient(circle at 20% 10%,#f2dfe0 0,transparent 28%),radial-gradient(circle at 90% 90%,#e8d5c9 0,transparent 30%),var(--cream)";
+   window.scrollTo(0,0);
+ }else{
+   document.getElementById('hint').textContent="Hmm… wrong password 👀 Try again.";
+   document.getElementById('pw').animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:250});
+ }
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function showModal(t,b){document.getElementById('mtitle').textContent=t;document.getElementById('mbody').textContent=b;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function runScan(){
+ const lines=["Senior mode ........ ACTIVE","Big-sister mode ..... 100%","Secret keeper ....... TRUSTED","Support system ...... ONLINE","Chaos ............... UNSTABLE","Stupidity ........... DETECTED 😂"];
+ let i=0; const el=document.getElementById('scanText'); const result=document.getElementById('result'); result.textContent="";
+ const timer=setInterval(()=>{el.textContent=lines[i];i++;if(i===lines.length){clearInterval(timer);result.textContent="RESULT: ONE OF A KIND. 🌹";document.getElementById('roseBtn').classList.remove('hidden')}},450);
+}
+function roseMessage(){document.getElementById('roseMsg').textContent="Some people enter your life as strangers and somehow become family. That's you. 🤍"}
+</script>
+</body>
+</html>
